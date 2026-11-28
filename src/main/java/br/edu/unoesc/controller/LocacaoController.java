@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import br.edu.unoesc.DTO.LocacaoDTO;
+import br.edu.unoesc.dto.LocacaoDTO;
 import br.edu.unoesc.excecoes.ExcecaoPersonalizada;
 import br.edu.unoesc.model.Locacao;
 import br.edu.unoesc.service.ExemplarService;
@@ -25,11 +25,13 @@ import br.edu.unoesc.service.LocacaoService;
 @RequestMapping("/locacoes")
 public class LocacaoController {
 
-    @Autowired
-    private LocacaoService locacaoService;
+    private final LocacaoService locacaoService;
+    private final ExemplarService exemplarService;
 
-    @Autowired
-    private ExemplarService exemplarService;
+    public LocacaoController(final LocacaoService locacaoService, final ExemplarService exemplarService) {
+        this.locacaoService = locacaoService;
+        this.exemplarService = exemplarService;
+    }
 
     @GetMapping("/consultar")
     public String consultarLocacoes(

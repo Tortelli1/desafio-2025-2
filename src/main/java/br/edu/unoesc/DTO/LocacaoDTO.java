@@ -1,4 +1,4 @@
-package br.edu.unoesc.DTO;
+package br.edu.unoesc.dto;
 
 import java.util.ArrayList;
 import java.util.Date;

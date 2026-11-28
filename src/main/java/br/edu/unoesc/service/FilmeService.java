@@ -6,7 +6,7 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import br.edu.unoesc.DTO.FilmeDTO;
+import br.edu.unoesc.dto.FilmeDTO;
 import br.edu.unoesc.excecoes.ExcecaoPersonalizada;
 import br.edu.unoesc.model.Exemplar;
 import br.edu.unoesc.model.Filme;

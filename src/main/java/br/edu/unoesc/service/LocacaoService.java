@@ -2,10 +2,10 @@ package br.edu.unoesc.service;
 
 import java.util.Date;
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.stereotype.Service;
 
-import br.edu.unoesc.DTO.LocacaoDTO;
+import br.edu.unoesc.dto.LocacaoDTO;
 import br.edu.unoesc.excecoes.ExcecaoPersonalizada;
 import br.edu.unoesc.model.Exemplar;
 import br.edu.unoesc.model.Filme;
@@ -15,17 +15,17 @@ import br.edu.unoesc.repository.LocacaoRepository;
 @Service
 public class LocacaoService {
 
-    @Autowired
-    private LocacaoRepository locacaoRepository;
+    private final LocacaoRepository locacaoRepository;
+    private final ExemplarService exemplarService;
+    private final FilmeService filmeService;
+    private final QRCodeService qrCodeService;
 
-    @Autowired
-    private ExemplarService exemplarService;
-    
-    @Autowired
-    private FilmeService filmeService;
-    
-    @Autowired
-    private QRCodeService qrCodeService;
+    public LocacaoService(LocacaoRepository locacaoRepository, ExemplarService exemplarService, FilmeService filmeService, QRCodeService qrCodeService) {
+        this.locacaoRepository = locacaoRepository;
+        this.exemplarService = exemplarService;
+        this.filmeService = filmeService;
+        this.qrCodeService = qrCodeService;
+    }
 
     public List<Locacao> listarTodos() {
     	return locacaoRepository.findAll();

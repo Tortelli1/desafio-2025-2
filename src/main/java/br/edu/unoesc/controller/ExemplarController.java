@@ -14,8 +14,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import br.edu.unoesc.DTO.ExemplarDTO;
-import br.edu.unoesc.DTO.FilmeDTO;
+import br.edu.unoesc.dto.ExemplarDTO;
+import br.edu.unoesc.dto.FilmeDTO;
 import br.edu.unoesc.excecoes.ExcecaoPersonalizada;
 import br.edu.unoesc.model.Exemplar;
 import br.edu.unoesc.service.ExemplarService;
@@ -25,11 +25,13 @@ import br.edu.unoesc.service.FilmeService;
 @RequestMapping("/exemplar")
 public class ExemplarController {
 
-    @Autowired
-    private ExemplarService exemplarService;
+    private final ExemplarService exemplarService;
+    private final FilmeService filmeService;
 
-    @Autowired
-    private FilmeService filmeService;
+    public ExemplarController(final ExemplarService exemplarService, final FilmeService filmeService) {
+        this.exemplarService = exemplarService;
+        this.filmeService = filmeService;
+    }
 
     @GetMapping("/consultar")
     public String listarExemplares(Model model) {

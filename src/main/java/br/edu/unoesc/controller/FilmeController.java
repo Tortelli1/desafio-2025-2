@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import br.edu.unoesc.DTO.FilmeDTO;
+import br.edu.unoesc.dto.FilmeDTO;
 import br.edu.unoesc.excecoes.ExcecaoPersonalizada;
 import br.edu.unoesc.model.Filme;
 import br.edu.unoesc.service.FilmeService;
@@ -25,13 +25,15 @@ import br.edu.unoesc.service.TmdbService;
 @RequestMapping("/filmes")
 public class FilmeController {
 
-	@Autowired
-	private FilmeService filmeService;
-	
-	@Autowired
-	private TmdbService tmdbService;
-	
-	@GetMapping("/consultar")
+	private final FilmeService filmeService;
+	private final TmdbService tmdbService;
+
+    public FilmeController(final FilmeService filmeService, final TmdbService tmdbService) {
+        this.filmeService = filmeService;
+        this.tmdbService = tmdbService;
+    }
+
+    @GetMapping("/consultar")
 	public String listarFilmes(FilmeDTO filmeDTO, Model model) {
 		model.addAttribute("filmeDTO", filmeService.listarTodos());
 		return "paginas/consulta/consultarFilme";

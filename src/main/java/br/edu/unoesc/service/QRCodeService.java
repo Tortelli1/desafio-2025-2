@@ -7,7 +7,7 @@ import org.springframework.web.util.UriComponentsBuilder;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import br.edu.unoesc.DTO.LocacaoDTO;
+import br.edu.unoesc.dto.LocacaoDTO;
 import br.edu.unoesc.model.Locacao;
 
 import java.net.URI;

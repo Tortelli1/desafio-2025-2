@@ -6,7 +6,7 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import br.edu.unoesc.DTO.ExemplarDTO;
+import br.edu.unoesc.dto.ExemplarDTO;
 import br.edu.unoesc.excecoes.ExcecaoPersonalizada;
 import br.edu.unoesc.model.Exemplar;
 import br.edu.unoesc.model.Filme;
@@ -28,7 +28,7 @@ public class ExemplarService {
     public List<ExemplarDTO> listarTodos() {
         List<Exemplar> exemplares = exemplarRepository.findAll();
         return exemplares.stream()
-                         .map(exemplar -> new ExemplarDTO(exemplar))
+                         .map(ExemplarDTO::new)
                          .collect(Collectors.toList());
     }
 	
