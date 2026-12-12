@@ -8,6 +8,6 @@ public class HomeController {
 
 	@GetMapping("/")
 	public String paginaPrincipal() {
-		return "/paginas/home";
+		return "homeForm";
 	}
 }

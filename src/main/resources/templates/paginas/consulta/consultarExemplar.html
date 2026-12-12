@@ -1,21 +1,17 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8" />
     <title>Consulta de Exemplares</title>
     <link rel="stylesheet" href="/css/paginas/consulta/consultaPadrao.css">
-	<link rel="stylesheet" href="/css/paginas/header.css">
+	<link rel="stylesheet" href="/css/header.css">
 </head>
 <body>
-
 	<header th:insert="~{/paginas/header :: header}"></header>
-	
 	<div class="container-consulta mt-5">
 	    <h2>Exemplares Cadastrados</h2>
-
 	    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
 	    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
-
 	    <table class="table">
 	        <thead>
 	            <tr>
@@ -41,8 +37,6 @@
 	        </tbody>
 	    </table>
 	</div>
-
 	<script src="/js/consultar/consultarExemplar.js"></script>
-	
 </body>
 </html>

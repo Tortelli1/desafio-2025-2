@@ -1,21 +1,17 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8" />
     <title>Consulta de Locações</title>
     <link rel="stylesheet" href="/css/paginas/consulta/consultaPadrao.css">
-    <link rel="stylesheet" href="/css/paginas/header.css">
+    <link rel="stylesheet" href="/css/header.css">
 </head>
 <body>
-
     <header th:insert="~{/paginas/header :: header}"></header>
-
     <div class="container-consulta mt-5">
         <h2>Locações Cadastradas</h2>
-
         <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
         <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
-
 		<form id="form-filtro" class="form-filtro">
 		  <div class="mb-3">
 		    <select id="filtro" class="form-select">
@@ -29,7 +25,6 @@
 		    <button id="btnEnviar" class="btn btn-sm btn-primary me-1" type="submit">Filtrar</button>
 		  </div>
 		</form>
-
         <table class="table">
             <thead>
                 <tr>
@@ -56,7 +51,6 @@
                 </tr>
             </tbody>
         </table>
-		
 		<h2>Locações Devolvidas</h2>
 		<table class="table">
 		    <thead>
@@ -78,10 +72,7 @@
 		        </tr>
 		    </tbody>
 		</table>
-		
     </div>
-
     <script src="/js/consultar/consultarLocacao.js"></script>
-
 </body>
 </html>
